@@ -33,7 +33,7 @@ requirements:
     - requests-cache
     - scipy
     - onnxruntime
-    - more_itertools
+    - more-itertools
     - filelock
     - huggingface_hub
 
