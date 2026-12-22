@@ -1,16 +1,16 @@
 {% set name = "Orange3-ImageAnalytics" %}
-{% set version = "0.13.0" %}
+{% set version = "0.14.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/orange3_imageanalytics-{{ version }}.tar.gz
-  sha256: 4bbc65202dc6f3c83969319f62f5153ae7e05b3fd69db18caf869cdf8bb7859f
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/orange3_imageanalytics-{{ version }}.tar.gz
+  sha256: 61e7576a78d4ca47e4ec2957cdf72dd8acc64acb3967fe11d5ec0ed7f4b05c30
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: {{ PYTHON }} -m pip install . --no-deps -vv
 
@@ -27,11 +27,15 @@ requirements:
     - numpy >=1.16
     - orange-canvas-core >=0.2.2
     - orange-widget-base >=4.23.0
-    - orange3 >=3.35.0
-    - pillow >=6.2.0
+    - orange3 >=3.37.0
+    - pillow >=10.2.0
     - requests
     - requests-cache
     - scipy
+    - onnxruntime
+    - more-itertools
+    - filelock
+    - huggingface_hub
 
 test:
   requires:
